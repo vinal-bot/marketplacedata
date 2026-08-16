@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.idea/
+site/
+__pycache__/
+.coverage*
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.nox/
+.venv/
+htmlcov/

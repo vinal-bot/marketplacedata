@@ -1,0 +1,28 @@
+name: marketplace
+
+services:
+  api:
+    build:
+      context: .
+    image: marketplacedata:local
+    container_name: marketplace-api
+    env_file:
+      - .env
+    ports:
+      # Host 8000 is often taken (e.g. by Docker Desktop); the API listens on
+      # 8000 inside the container, matching API_PORT in .env for the MCP client.
+      - "8001:8000"
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/database', timeout=5)",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
